@@ -22,3 +22,72 @@ Not, if
 1. You need to use IAM Identity Center as an Auth mechanism for your Amazon Q Business Application
 2. You already have an Amazon Q Business application setup with a different auth mechanism (you must create a new Amazon Q Business application)
 3. You need the built-in web experience or embedded web experience.
+
+## I've deployed TVM, how do I call Amazon Q Business API?
+
+Before you attempt to call Amazon Q Business API, you will first need to create a new Amazon Q Business Application using [IAM Identity Provider](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/create-application-iam.html). Follow steps in the [README](https://github.com/aws-samples/custom-ui-tvm-amazon-q-business/blob/main/README.md). Once you have your Amazon Q Business Application ready (including data-sources and indexes etc.) you will need to get the `client_id` and `client_secret`.
+
+When TVM is deployed using the CDK application, it creates a number of Systems Manager Parameter Store (SSM) parameters. Both `client_id` and `client_secret` are stored as SSM parameters. Go to AWS Systems Manager from your AWS console and then select "Parameter Store" from the left menu. Then look for the values of parameters named-
+
+1. `/oidc/client_id`
+2. `/oidc/client_secret`
+
+You can then use these values to call the `/token` endpoint to obtain an ID Token. Here's a sample Python code-
+
+```python
+import requests
+
+def get_id_token():
+    auth_string = f"{client_id}:{client_secret}"
+    auth_bytes = auth_string.encode('utf-8')
+    auth = base64.b64encode(auth_bytes).decode('utf-8')
+        
+    response = requests.post(
+            f"{issuer_url}/token",
+            headers={
+                'Authorization': f'Basic {auth}',
+                'Content-Type': 'application/json'
+            },
+            json={'email': email}
+        )
+        
+    return response.json()['id_token']
+```
+
+Once you have the ID token you can then make use of the `AssumeRoleWithWebIdentity` to assume the Amazon Q Business role that was created when you deployed the TVM stack. Here's how that might look like-
+
+```python
+import boto3
+sts = boto3.client('sts')
+
+id_token = get_id_token() # from previous step
+
+# Assume role with web identity
+response = sts.assume_role_with_web_identity(
+            RoleArn=self.role_arn,
+            RoleSessionName=f"session-{email}",
+            WebIdentityToken=id_token
+        )
+        
+# Extract credentials from response
+credentials = response['Credentials']
+
+qbiz_client = boto3.client(
+            'qbusiness,
+            region_name=region,
+            aws_access_key_id=credentials['AccessKeyId'],
+            aws_secret_access_key=credentials['SecretAccessKey'],
+            aws_session_token=credentials['SessionToken']
+        )
+
+# Then start making Amazon Q Business API calls
+chat_params = {
+    "applicationId": "xxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx",          # Amazon Q Business Application ID
+    "userMessage": "Can you give me an overview of what Caas is?" # The user's query
+}
+response = qbiz_client.chat_sync(**chat_params)
+response
+
+```
+
+You can use most of the other Amazon Q Business APIs in the same way.
