@@ -134,4 +134,4 @@ response
 
 ```
 
-You can use most of the other Amazon Q Business APIs in the same way.
+You can use most of the other Amazon Q Business APIs in a similar manner.
