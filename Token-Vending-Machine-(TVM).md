@@ -69,7 +69,7 @@ id_token = get_id_token()       # from previous step
 
 # Assume role with web identity
 response = sts.assume_role_with_web_identity(
-            RoleArn=self.role_arn,
+            RoleArn=role_arn,
             RoleSessionName=f"session-{email}",
             WebIdentityToken=id_token
         )
