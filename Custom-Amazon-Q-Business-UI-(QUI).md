@@ -3,23 +3,45 @@
 
 ## QUI - A fully customizable Amazon Q Business AI Assistant
 
-In order to build a fully personalized user experience a web component (QUI, currently built with react) is provided. QUI works with TVM to make direct calls to Q Business APIs using short-term (usually 15 mins) SigV4 credentials using tokens issued by the TVM, using Amazon Q Business JavaScript SDK. You can use QUI from within your authenticated UX to natively embed (non-iframe) Q Business AI Assistant functionality.
+QUI is a modern web component that enables you to create personalized AI assistant experiences using Amazon Q Business. Built with React, it provides a native, iframe-free integration solution for your applications.
 
-Currently, QUI requires TVM to be deployed and is the only mechanism that the custom web UI works with. TVM on the other hand, can not only be used for QUI, but can be used to build your own applications using Amazon Q Business APIs via simple auth mechanism.
+### How QUI Works
+- Integrates seamlessly with TVM for authentication
+- Makes direct calls to Amazon Q Business APIs
+- Uses short-term SigV4 credentials (15-minute validity)
+- Leverages Amazon Q Business JavaScript SDK
+- Provides native embedding without iframes
+
+### Key Points
+> [!NOTE]
+> - QUI currently requires TVM deployment for operation
+> - While QUI depends on TVM, you can use TVM independently to build custom applications
+> - TVM provides a simplified authentication mechanism for any Amazon Q Business API integration
+
+### Integration Benefits
+- Create fully customized AI assistant experiences
+- Embed natively within your authenticated user interface
+- Maintain consistent branding and user experience
+- Implement secure API access with minimal configuration
 
 ![QUI](https://github.com/aws-samples/custom-ui-tvm-amazon-q-business/raw/main/images/TVM_Arch_QUI.png)
 
-## When should I use QUI?
+## When to Use QUI
 
-You can use QUI, if
-1. You already have an Amazon Q Business application setup with TVM.
-2. Want to build a fully customization user experience with modern web frameworks (like React)
-3. The application where you plan on using QUI with is capable of authenticating users with your preferred identity provider (IdP)
+### ✅ Use QUI when you:
+- Have an Amazon Q Business application configured with TVM
+- Need to build custom experiences using modern web frameworks (React, Angular, Vue)
+- Have an application that authenticates users through your preferred IdP
+- Want full control over your AI assistant's user interface
 
-Not if you
-1. Don't have an Amazon Q Business application setup with TVM
-2. Have an Amazon Q Business application setup with IAM Identity Center
-3. Don't need a fully custom generative AI assistant web experience
+### ❌ Don't use QUI if you:
+- Haven't set up Amazon Q Business with TVM
+- Use IAM Identity Center for Amazon Q Business authentication
+- Don't require a custom generative AI assistant interface
+- Need to use the built-in web or embedded experience
+
+> [!NOTE]
+> QUI requires TVM deployment and cannot work with other authentication methods.
 
 ## I don't use TVM, but I still want to use QUI, is that possible?
 
