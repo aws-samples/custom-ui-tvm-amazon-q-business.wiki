@@ -2,13 +2,45 @@
 > TVM requires using Amazon Q Business with [IAM Identity Provider](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/create-application-iam.html), and does not support IAM Identity Center (IDC) based authentication setup. For calling Amazon Q Business APIs while using IDC, check [this GitHub repository](https://github.com/aws-samples/custom-web-experience-with-amazon-q-business).
 
 
-## TVM - Token Vending Machine
+## Token Vending Machine (TVM) Overview
 
-The Token Vending Machine (TVM) is a secure handshake mechanism that connects your authenticated application with Amazon Q Business. The TVM is implemented using a single AWS Lambda function and API gateway using OIDC specifications that can federate with IAM Identity Provider, which is then used with Amazon Q Business as authentication mechanism. TVM can accept an email address of any authenticated user and issue an OIDC Token which is used to generate SigV4 credentials in order to assume an identity-aware role for Amazon Q Business. This credential can then be used to call Amazon Q Business APIs. 
+## What is TVM?
+The Token Vending Machine (TVM) is a secure authentication bridge between your application and Amazon Q Business. It simplifies the complex authentication process by providing a streamlined token-based approach.
 
-The TVM, which acts as an OIDC provider, comes with it’s own issuer url, `/.well-known/openid-configuration`  as well as `/.well-known/jwks.json` endpoints which are OIDC compliant. TVM OIDC provider uses a Public-Private key pair which is encrypted and stored with AWS SSM Parameter store. The TVM also comes with a `/token` endpoint responsible for issuing OIDC Identity Tokens using the private key. IAM Identity Provider makes use of the `/.well-known/*` endpoints and the public key to ensure the validity of the OIDC tokens issued by the `/token` endpoint and has permissions to Amazon Q Business API’s via an IAM Role and Trust relationships. In essence, when provided with a valid email address, the token issued by `/token` endpoint will be identity aware and can be used to assume the said IAM Role to generate identity aware SigV4 credentials for Amazon Q Business API calls.
+## How Does It Work?
+TVM is built using:
+- An AWS Lambda function
+- API Gateway
+- OIDC (OpenID Connect) specifications
+- Integration with IAM Identity Provider
+
+## Technical Architecture
+
+The authentication flow is straightforward:
+1. Your application provides an authenticated user's email
+2. TVM issues an OIDC token
+3. This token generates SigV4 credentials
+4. These credentials allow secure API calls to Amazon Q Business
 
 ![TVM](https://github.com/aws-samples/custom-ui-tvm-amazon-q-business/raw/main/images/TVM_Arch_Standalone.png)
+
+### OIDC Provider Endpoints
+TVM functions as an OIDC provider with three key endpoints:
+- `/.well-known/openid-configuration` - Configuration endpoint
+- `/.well-known/jwks.json` - JSON Web Key Set endpoint
+- `/token` - Token issuance endpoint
+
+### Security Implementation
+- Uses Public-Private key pair encryption
+- Keys are securely stored in AWS SSM Parameter Store
+- IAM Identity Provider validates tokens using public key
+- Trust relationships are established via IAM Role
+- Identity-aware tokens enable secure API access
+
+The system ensures that each token is identity-aware, meaning it's specifically tied to the user making the request while maintaining security best practices.
+
+> [!NOTE]
+> TVM eliminates the need for complex IdP setups while maintaining enterprise-grade security standards.
 
 ## When should I use TVM?
 
