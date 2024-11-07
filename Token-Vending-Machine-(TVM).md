@@ -44,10 +44,6 @@ The system ensures that each token is identity-aware, meaning it's specifically 
 
 ## When should I use TVM?
 
-Here's a clearer and better formatted version:
-
-## When should I use TVM?
-
 ### ✅ Use TVM when you:
 - Need to call Amazon Q Business APIs to build a custom generative AI assistant
 - Want to create a fully customized user experience
