@@ -39,6 +39,7 @@ You can then use these values to call the `/token` endpoint to obtain an ID Toke
 
 ```python
 import requests
+import json
 
 def get_id_token():
     auth_string = f"{client_id}:{client_secret}"
@@ -61,9 +62,10 @@ Once you have the ID token you can then make use of the `AssumeRoleWithWebIdenti
 
 ```python
 import boto3
+
 sts = boto3.client('sts')
 
-id_token = get_id_token() # from previous step
+id_token = get_id_token()       # from previous step
 
 # Assume role with web identity
 response = sts.assume_role_with_web_identity(
