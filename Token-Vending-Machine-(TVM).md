@@ -5,7 +5,7 @@
 ## Token Vending Machine (TVM) Overview
 
 ## What is TVM?
-The Token Vending Machine (TVM) is a secure authentication bridge between your application and Amazon Q Business. It simplifies the complex authentication process by providing a streamlined token-based approach.
+The Token Vending Machine (TVM) is a secure authentication bridge between your application and Amazon Q Business. It simplifies the complex authentication process by providing a streamlined token-based approach to generate secure credentials for accessing Amazon Q Business APIs, eliminating the need for complex Identity Provider (IdP) configurations.
 
 ## How Does It Work?
 TVM is built using:
