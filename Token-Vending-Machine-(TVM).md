@@ -44,16 +44,23 @@ The system ensures that each token is identity-aware, meaning it's specifically 
 
 ## When should I use TVM?
 
-Use TVM, if
-1. You need to call Amazon Q Business APIs to build a custom generative AI assistant experience.
-2. Do not require the built-in web experience or embedded web experience.
-3. You are ok to use IAM Identity Provider.
-4. You want to create a fully custom user experience with Amazon Q Business generative AI capabilities.
+Here's a clearer and better formatted version:
 
-Not, if
-1. You need to use IAM Identity Center as an Auth mechanism for your Amazon Q Business Application
-2. You already have an Amazon Q Business application setup with a different auth mechanism (you must create a new Amazon Q Business application)
-3. You need the built-in web experience or embedded web experience.
+## When should I use TVM?
+
+### ✅ Use TVM when you:
+- Need to call Amazon Q Business APIs to build a custom generative AI assistant
+- Want to create a fully customized user experience
+- Are comfortable using IAM Identity Provider
+- Don't require the built-in or embedded web experience
+
+### ❌ Don't use TVM if you:
+- Need to use IAM Identity Center as your authentication mechanism
+- Have an existing Amazon Q Business application with different authentication (you'll need to create a new application)
+- Require the built-in or embedded web experience
+
+> [!NOTE]
+> TVM is best suited for applications that need programmatic access to Amazon Q Business APIs with custom UI implementations.
 
 ## I've deployed TVM, how do I call Amazon Q Business API?
 
