@@ -34,6 +34,9 @@ When TVM is deployed using the CDK application, it creates a number of Systems M
 
 You can then use these values to call the `/token` endpoint to obtain an ID Token. Here's a sample Python code-
 
+> [!CAUTION]
+> You should use `client_id` and `client_secret` only in the back-end.
+
 ```python
 import requests
 
