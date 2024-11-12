@@ -16,13 +16,16 @@ This solution provides two main components:
 - Mobile-responsive design
 
 ## Quick Links
+
+> [!TIP]
+> Start with the [Token Vending Machine (TVM) wiki](https://github.com/aws-samples/custom-ui-tvm-amazon-q-business/wiki/2.-Token-Vending-Machine-(TVM)) if you're new to this solution.
+
 - [Token Vending Machine (TVM)](https://github.com/aws-samples/custom-ui-tvm-amazon-q-business/wiki/2.-Token-Vending-Machine-(TVM))
 - [Custom Amazon Q Business UI](https://github.com/aws-samples/custom-ui-tvm-amazon-q-business/wiki/3.-Custom-Amazon-Q-Business-UI-(QUI))
 - [Deployment Guide](https://github.com/aws-samples/custom-ui-tvm-amazon-q-business/blob/main/README.md)
 - [FAQs](https://github.com/aws-samples/custom-ui-tvm-amazon-q-business/wiki/4.-Frequently-asked-questions)
 
-> [!TIP]
-> Start with the [Token Vending Machine (TVM) wiki](https://github.com/aws-samples/custom-ui-tvm-amazon-q-business/wiki/Token-Vending-Machine-(TVM)) if you're new to this solution.
+
 
 ## Prerequisites
 - AWS account with appropriate permissions
